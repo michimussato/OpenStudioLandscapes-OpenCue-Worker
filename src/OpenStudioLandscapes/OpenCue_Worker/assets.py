@@ -382,7 +382,7 @@ def compose_rqd_worker(
                     *_volume_relative,
                     *config_engine.global_bind_volumes,
                     *CONFIG.local_bind_volumes,
-                    *config_engine.openstudiolandscapes__rez_config.REZ_PACKAGES_PATH_VOL,
+                    # *config_engine.openstudiolandscapes__rez_config.REZ_PACKAGES_PATH_VOL if config_engine.openstudiolandscapes__rez_config.enable,
                 }
             )
         }
@@ -433,7 +433,7 @@ def compose_rqd_worker(
                         % (CONFIG.compose_scope, container_name),
                         **config_engine.global_environment_variables,
                         **CONFIG.local_environment_variables,
-                        **config_engine.openstudiolandscapes__rez_config.REZ_ENVIRONMENT,
+                        # **config_engine.openstudiolandscapes__rez_config.REZ_ENVIRONMENT if config_engine.openstudiolandscapes__rez_config.enable,
                     },
                     **copy.deepcopy(volumes_dict),
                     **copy.deepcopy(network_dict),
